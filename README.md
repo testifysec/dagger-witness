@@ -16,11 +16,14 @@ Supply-chain attestation for Dagger pipelines using the [in-toto Witness](https:
 ### Installation
 
 ```bash
-# Initialize your Dagger module
-dagger init --name=my-pipeline --sdk=go
+# Use directly from Daggerverse
+dagger call -m github.com/testifysec/dagger-witness@main \
+  new \
+  with-signer-pem --pem-key=file:./my-key.pem \
+  witness-exec --container=... --step="build" --args="go","build"
 
-# Add witness-lite dependency
-go get github.com/testifysec/witness-lite
+# Or add as dependency to your module
+dagger install github.com/testifysec/dagger-witness@main
 ```
 
 ### Zero-Config Mode (Auto)
